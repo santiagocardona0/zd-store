@@ -1,0 +1,23 @@
+# Guardar en el repositorio como .github/workflows/keep-alive.yml
+# En Settings > Secrets and variables > Actions crea:
+#   SUPABASE_URL       (ej. https://abcd1234.supabase.co)
+#   SUPABASE_ANON_KEY  (la clave anon, nunca la service_role)
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: "0 8 */3 * *"   # cada 3 días a las 08:00 UTC
+  workflow_dispatch:         # permite lanzarlo a mano para probarlo
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar la tabla de productos
+        env:
+          URL: ${{ secrets.SUPABASE_URL }}
+          KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          H=(-H "apikey: $KEY")
+          [[ "$KEY" == eyJ* ]] && H+=(-H "Authorization: Bearer $KEY")
+          curl -fsS "$URL/rest/v1/productos?select=id&limit=1" "${H[@]}"

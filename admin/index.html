@@ -1,0 +1,464 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#09090b">
+<title>ZD Store | Panel</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../config.js"></script>
+<style>
+:root{--p:#E733DE;--bg:#09090b;--card:#121216;--line:#ffffff1f;--mut:#ffffff9e;--r:14px}
+*{box-sizing:border-box;margin:0}html{overflow-x:clip}
+body{background:var(--bg);color:#fff;font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px circle at 0 0,#e733de1f,#0000 60%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}[hidden]{display:none!important}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1,h2,.mk{font:400 clamp(26px,4vw,36px)/1.1 'Permanent Marker',cursive}h2{font-size:22px;margin-bottom:4px}
+.mut{color:var(--mut)}.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+/* botones */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);background:#1b1b21;transition:.2s;white-space:nowrap;text-decoration:none;color:#fff}
+.bt:hover{background:#26262d}.bt.pri{background:var(--p);border-color:var(--p)}.bt.pri:hover{filter:brightness(1.12)}.bt.danger{color:#ff8a8a;border-color:#ff8a8a55}.bt.danger:hover{background:#3a1515}.bt:disabled{opacity:.5;cursor:default}
+.ib2{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--mut);transition:.2s}.ib2:hover{background:#ffffff14;color:#fff}.ib2.d:hover{background:#3a1515;color:#ff8a8a}.ib2.on{color:var(--p)}.ib2.on svg{fill:var(--p)}.ib2:disabled{opacity:.3;cursor:default}
+/* login */
+#login,#recover,#newpw{min-height:100svh;display:grid;place-items:center;padding:24px;position:relative}.lnk{display:block;margin:16px auto 0;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:3px}.lnk:hover{color:#fff}
+.lc{width:min(100%,400px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 28px;text-align:center;box-shadow:0 30px 80px #000a}
+.lc img{width:130px;margin:0 auto 10px;mix-blend-mode:screen}.lc h1{font-size:30px;margin-bottom:6px}.lc form{text-align:left;margin-top:14px}.lc .bt{width:100%;margin-top:20px;height:46px}
+/* campos */
+
+input:not([type=checkbox]):not([type=file]),select,textarea{display:block;width:100%;background:#f4f4f5;color:#111;border:2px solid transparent;border-radius:10px;padding:11px 13px;font:inherit}
+
+.pw{position:relative}.pw input{padding-right:48px}.eye{position:absolute;right:4px;top:50%;translate:0 -50%;width:40px;height:40px;display:grid;place-items:center;color:#555}.eye:hover{color:#000}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.sw{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--mut);user-select:none}.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw i{width:38px;height:22px;border-radius:99px;background:#34343c;position:relative;transition:.2s;flex:none}.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--p)}.sw input:checked+i::after{left:19px}.sw input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}.sw span{color:#fff}
+.dz{display:grid;place-items:center;position:relative;min-height:150px;border:2px dashed #ffffff40;border-radius:12px;cursor:pointer;overflow:hidden;background:#0c0c0f;transition:.2s;text-align:center;color:var(--mut);padding:14px}
+.dz:hover,.dz.over{border-color:var(--p);background:#e733de14}.dz img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0c0c0f;display:none}.dz.has img{display:block}
+.dz .dzt{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}.dz.has .dzt{position:absolute;bottom:8px;background:#000b;padding:4px 12px;border-radius:99px;flex-direction:row}
+/* estructura */
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100svh;position:relative}
+.side{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:22px 16px;background:#0c0c0f;border-right:1px solid var(--line);z-index:30}
+.sbb{display:flex;align-items:center;gap:10px;padding:2px 8px 22px}.sbb img{width:44px;height:44px;object-fit:contain;mix-blend-mode:screen}.sbb b{font:400 22px/1 'Permanent Marker',cursive;display:block}.sbb small{color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.menu{display:grid;gap:4px}.mi{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;color:var(--mut);font-weight:500;transition:.2s;text-align:left;width:100%;text-decoration:none}
+.mi:hover{background:#ffffff0f;color:#fff}.mi.on{background:linear-gradient(90deg,#e733de33,#e733de0d);color:#fff;box-shadow:inset 3px 0 var(--p)}
+.sbf{margin-top:auto;display:grid;gap:10px}.who{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:13px}.who span{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.main{min-width:0;padding:0 clamp(16px,3vw,40px) 80px;position:relative}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:20px 0 16px;background:linear-gradient(var(--bg) 70%,#0000)}.top h1{flex:1}#tact{display:flex;gap:8px}
+#burger{display:none}.scrim{position:fixed;inset:0;background:#000a;z-index:28;display:none}.scrim.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+/* resumen */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:left;transition:.2s;position:relative;overflow:hidden}.st:hover{border-color:var(--p);transform:translateY(-2px)}
+.st svg{color:var(--p);margin-bottom:10px}.st b{display:block;font:400 46px/1 'Bebas Neue',sans-serif;letter-spacing:.02em}.st span{color:var(--mut);font-size:13px}
+.tip{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.tip:first-of-type{border-top:0}.tip svg{color:#ffc857}.tip div{flex:1;min-width:0}.tip b{display:block}.tip small{color:var(--mut)}
+.ok{display:flex;gap:10px;align-items:center;color:var(--mut)}.ok svg{color:#7ee0a0}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}.qa{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mini{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.mini:first-of-type{border-top:0}.mini img,.mini .ph{width:42px;height:42px;border-radius:8px;object-fit:cover;background:#1b1b21;flex:none}.mini div{min-width:0;flex:1}.mini b,.mini small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mini small{color:var(--mut)}
+/* listas */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input{flex:1 1 220px;width:auto}.tools .cs{flex:1 1 170px;max-width:240px}.cnt{color:var(--mut);font-size:13px;margin:0 2px 12px}
+.pr{display:grid;grid-template-columns:56px minmax(0,1fr) 110px auto auto;gap:14px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;transition:border-color .2s}.pr:hover{border-color:#ffffff40}
+.th{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#1b1b21;display:grid;place-items:center;color:#ffffff40}
+.pn{min-width:0}.pn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pn small{color:var(--mut)}.pp{font-weight:600}.sws{display:flex;gap:16px}.acts{display:flex;gap:2px}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#ffffff14;color:var(--mut);margin-right:4px;vertical-align:middle}.chip.p{background:#e733de2e;color:#ff9cf8}
+.empty{text-align:center;padding:50px 20px;border:2px dashed var(--line);border-radius:var(--r);color:var(--mut)}.empty svg{width:34px;height:34px;margin-bottom:10px;color:var(--p)}.empty .bt{margin-top:14px}
+.bg3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.bn{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.bn>img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#1b1b21}.bn>div{padding:12px 14px;display:flex;align-items:center;gap:6px}.bn b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* panel lateral */
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(100%,500px);background:#0f0f13;border-left:1px solid var(--line);z-index:50;display:flex;flex-direction:column;translate:100% 0;visibility:hidden;transition:translate .35s cubic-bezier(.7,0,.2,1),visibility .35s}
+.panel.open{translate:none;visibility:visible}.ph2{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}.ph2 h2{margin:0}
+.pf{display:flex;flex-direction:column;min-height:0;flex:1}.pb{flex:1;overflow-y:auto;padding:6px 22px 20px}.pfoot{display:flex;gap:10px;padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.pfoot .pri{flex:1}
+.swr{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px}
+#pscrim{z-index:45}
+/* aviso y diálogo */
+#toast{position:fixed;left:50%;bottom:22px;translate:-50% 20px;z-index:80;background:#fff;color:#111;padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;box-shadow:0 10px 40px #000a}
+#toast.on{opacity:1;translate:-50% 0}#toast.err{background:#c62828;color:#fff}
+dialog{margin:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);color:#fff;padding:24px;width:min(92vw,380px)}dialog::backdrop{background:#000b}dialog p{margin-bottom:18px}.dact{display:flex;gap:10px;justify-content:flex-end}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:fixed;left:0;top:0;width:min(82vw,300px);translate:-100% 0;visibility:hidden;transition:translate .35s cubic-bezier(.7,0,.2,1),visibility .35s}.side.open{translate:0;visibility:visible}#burger{display:grid}}
+@media(max-width:700px){.pr{grid-template-columns:56px minmax(0,1fr)}.pr>.pp,.pr>.sws,.pr>.acts{grid-column:1/-1}.pr>.pp{order:2}.sws{order:3;justify-content:space-between}.acts{order:4;justify-content:flex-end;border-top:1px solid var(--line);padding-top:8px}.g2{grid-template-columns:1fr}.top h1{font-size:24px}#tact .bt{padding:0 12px}.tools .cs{flex:1 1 140px;max-width:none}}
+@media(max-width:700px){#slist .pr{grid-template-columns:1fr!important}}
+/* identidad en controles */
+label.f,.f>label{display:flex;align-items:center;gap:8px;font:400 15px/1 'Bebas Neue',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffffffd9;margin:18px 0 7px}
+label.f::before{content:"";width:6px;height:6px;background:var(--p);border-radius:1px;rotate:45deg;flex:none}
+input:not([type=checkbox]):not([type=file]),textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,.cs-b:focus-visible,.cs.open .cs-b{outline:none;border-color:var(--p);box-shadow:0 0 0 4px #e733de33}
+input::placeholder,textarea::placeholder{color:#8b8b95}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+input[type=search]::-webkit-search-cancel-button{appearance:none}
+::selection{background:var(--p);color:#fff}*{scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#ffffff2e;border-radius:10px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:var(--p);background-clip:padding-box}
+.cs{position:relative;display:block}.cs-native{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.cs-b{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;background:#f4f4f5;color:#111;border:2px solid transparent;border-radius:10px;padding:9px 13px;text-align:left;transition:border-color .2s,box-shadow .2s}
+.cs-b span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cs-b svg{color:#555;transition:rotate .25s}.cs.open .cs-b svg{rotate:180deg;color:var(--p)}
+.cs-m{position:fixed;z-index:90;display:none;background:#17171d;border:1px solid #ffffff2b;border-radius:12px;padding:6px;overflow-y:auto;box-shadow:0 24px 70px #000d}.cs-m.on{display:block;animation:pop .16s ease-out}@keyframes pop{from{opacity:0;translate:0 -6px}}
+.cs-o{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px;color:#ffffffe0}.cs-o:hover,.cs-o.hl{background:#ffffff14;color:#fff}
+.cs-o.on{color:var(--p);font-weight:600}.cs-o.on::after{content:"";width:16px;height:16px;flex:none;background:var(--p);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/contain no-repeat}
+.cs-g{padding:10px 12px 4px;font:400 13px 'Bebas Neue',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.bp{display:grid;place-items:center;min-height:140px;border-radius:12px;border:1px solid var(--line);background:#000;padding:16px}.bp img{max-height:110px;max-width:100%;mix-blend-mode:screen}
+.bp.fv{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}.bp.fv>img{width:64px;height:64px;border-radius:12px;object-fit:cover;mix-blend-mode:normal}
+.tabm{display:flex;align-items:center;gap:8px;background:#2b2b31;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;color:#ddd}.tabm img{width:16px;height:16px;border-radius:3px;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><p id="dq"></p><div class="dact"><button class="bt" id="dno">Cancelar</button><button class="bt danger" id="dyes">Eliminar</button></div></dialog>
+
+<section id="login" hidden><div class="lc"><img src="../logo.webp" alt="ZD Store"><h1>Panel de administración</h1><p class="sub">Entra para gestionar tu tienda</p>
+<form id="lf" autocomplete="on"><label class="f" for="em">Correo</label><input id="em" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label class="f" for="pw">Contraseña</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required></div>
+<button class="bt pri" id="go" type="submit">Entrar</button><button class="lnk" type="button" id="forgot">¿Olvidaste tu contraseña?</button></form></div></section>
+
+<section id="recover" hidden><div class="lc"><img src="../logo.webp" alt="ZD Store"><h1>Recuperar acceso</h1><p class="sub">Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.</p>
+<form id="rf"><label class="f" for="re">Correo</label><input id="re" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<button class="bt pri" id="rsend" type="submit">Enviar enlace</button><button class="lnk" type="button" id="rback">Volver a entrar</button></form></div></section>
+
+<section id="newpw" hidden><div class="lc"><img src="../logo.webp" alt="ZD Store"><h1>Nueva contraseña</h1><p class="sub">Elige una contraseña nueva, de al menos 8 caracteres.</p>
+<form id="nf"><label class="f" for="n1">Nueva contraseña</label><div class="pw"><input id="n1" type="password" autocomplete="new-password" minlength="8" required></div>
+<label class="f" for="n2">Repítela</label><div class="pw"><input id="n2" type="password" autocomplete="new-password" minlength="8" required></div>
+<button class="bt pri" id="nsave" type="submit">Guardar y entrar</button></form></div></section>
+
+<div id="app" class="shell" hidden>
+<aside class="side" id="side"><div class="sbb"><img src="../logo.webp" alt=""><div><b>ZD Store</b><small>Panel</small></div></div>
+<nav class="menu"><button class="mi on" data-v="home" data-ic="home">Resumen</button><button class="mi" data-v="prod" data-ic="box">Productos</button><button class="mi" data-v="sec" data-ic="grid">Secciones</button><button class="mi" data-v="ban" data-ic="image">Portada</button><button class="mi" data-v="brand" data-ic="palette">Marca</button><button class="mi" data-v="aj" data-ic="sliders">Ajustes</button></nav>
+<div class="sbf"><a class="mi" href="../" target="_blank" rel="noopener" data-ic="ext">Ver la tienda</a><div class="who"><span id="me"></span><button class="ib2" id="out" title="Cerrar sesión" aria-label="Cerrar sesión" data-ic="out"></button></div></div></aside>
+<div class="scrim" id="scrim"></div>
+<div class="main"><header class="top"><button class="ib2" id="burger" aria-label="Abrir menú" data-ic="menu"></button><h1 id="ttl">Resumen</h1><div id="tact"></div></header>
+
+<section id="v-home"><div class="stats" id="stats"></div>
+<div class="cols"><div class="card"><h2>Para mejorar tu tienda</h2><p class="sub">Tareas rápidas para que el cliente compre más.</p><div id="tips"></div></div>
+<div class="card"><h2>Acciones rápidas</h2><div class="qa"><button class="bt pri" data-do="newp" data-ic="plus">Añadir producto</button><button class="bt" data-do="newb" data-ic="image">Subir a portada</button><button class="bt" data-go="aj" data-ic="sliders">Ajustes</button></div>
+<h2 style="margin-top:26px">Últimos productos</h2><div id="recent"></div></div></div></section>
+
+<section id="v-prod" hidden><div class="tools"><input id="q" type="search" placeholder="Buscar por nombre o marca"><select id="fs"></select>
+<select id="fe"><option value="">Todos los estados</option><option value="sinfoto">Sin foto</option><option value="sinprecio">Sin precio</option><option value="agotado">Agotados</option><option value="oculto">Ocultos</option><option value="rec">Recomendados</option></select></div>
+<p class="cnt" id="cnt"></p><div id="plist"></div></section>
+
+<section id="v-sec" hidden><p class="sub">Cada sección sale como una portada en la tienda. Usa las flechas para cambiar el orden.</p><div id="slist"></div></section>
+
+<section id="v-ban" hidden><p class="sub">Estas imágenes forman el carrusel de la parte de arriba de la tienda y cambian solas. Usa fotos horizontales de 1600×900 px o más, con lo importante al centro.</p><div class="bg3" id="blist"></div></section>
+
+<section id="v-brand" hidden><p class="sub">Cambia la imagen de tu marca. Se actualiza en la tienda y en este panel.</p><div class="cols">
+<div class="card"><h2>Logo</h2><p class="sub">PNG o WebP con fondo transparente y colores claros, porque la tienda es negra. Mínimo 600 px de ancho.</p>
+<label class="f">Actual</label><div class="bp"><img id="lp" alt="Logo actual"></div>
+<label class="f">Nuevo logo</label><label class="dz" id="dzl"><input type="file" accept="image/*" hidden><img alt=""><span class="dzt" data-ic="image">Arrastra el logo o toca para elegir</span></label>
+<div class="qa"><button class="bt pri" id="savelogo" type="button">Guardar logo</button><button class="bt" id="resetlogo" type="button" hidden>Volver al original</button></div></div>
+<div class="card"><h2>Favicon</h2><p class="sub">El icono pequeño de la pestaña del navegador. Imagen cuadrada (se recorta al centro), de 256×256 px o más.</p>
+<label class="f">Actual</label><div class="bp fv"><img id="fp" alt="Favicon actual"><div class="tabm"><img id="fpt" alt=""><span>ZD Store | Catálogo</span></div></div>
+<label class="f">Nuevo favicon</label><label class="dz" id="dzf"><input type="file" accept="image/*" hidden><img alt=""><span class="dzt" data-ic="image">Arrastra el favicon o toca para elegir</span></label>
+<div class="qa"><button class="bt pri" id="savefav" type="button">Guardar favicon</button><button class="bt" id="resetfav" type="button" hidden>Volver al original</button></div></div></div></section>
+
+<section id="v-aj" hidden><div class="cols"><div>
+<form id="af" class="card"><h2>Pedidos y precios</h2><p class="sub">Lo que ve el cliente al pedir.</p>
+<label class="f" for="aw">WhatsApp de pedidos (con código de país, solo números)</label><input id="aw" inputmode="numeric" placeholder="573001112233">
+<label class="f" for="am">Moneda de los precios</label><select id="am"><option value="COP">Peso colombiano (COP)</option><option value="EUR">Euro (EUR)</option><option value="USD">Dólar (USD)</option><option value="MXN">Peso mexicano (MXN)</option><option value="ARS">Peso argentino (ARS)</option><option value="PEN">Sol peruano (PEN)</option><option value="CLP">Peso chileno (CLP)</option></select>
+<div class="qa"><button class="bt pri" type="submit">Guardar ajustes</button><a class="bt" id="tw" target="_blank" rel="noopener">Probar WhatsApp</a></div></form></div>
+<div><form id="pf" class="card"><h2>Cambiar contraseña</h2><p class="sub">Mínimo 8 caracteres.</p>
+<label class="f" for="p0">Contraseña actual</label><div class="pw"><input id="p0" type="password" autocomplete="current-password" required></div>
+<label class="f" for="p1">Nueva contraseña</label><div class="pw"><input id="p1" type="password" autocomplete="new-password" minlength="8" required></div>
+<label class="f" for="p2">Repite la nueva contraseña</label><div class="pw"><input id="p2" type="password" autocomplete="new-password" minlength="8" required></div>
+<div class="qa"><button class="bt pri" type="submit">Cambiar contraseña</button></div></form>
+<div class="card"><h2>Cuenta</h2><p class="sub">Sesión iniciada como <b id="me2"></b></p></div></div></div></section>
+</div>
+
+<div class="scrim" id="pscrim"></div>
+<aside class="panel" id="panel" aria-label="Edición"><div class="ph2"><h2 id="ptitle"></h2><button class="ib2" id="pclose" aria-label="Cerrar" data-ic="close"></button></div>
+<form class="pf" id="fprod" hidden><div class="pb"><label class="f">Foto</label><label class="dz" id="dzp"><input type="file" accept="image/*" hidden><img alt=""><span class="dzt" data-ic="image">Arrastra una foto o toca para elegir</span></label>
+<label class="f" for="nombre">Nombre</label><input id="nombre" maxlength="80"><label class="f" for="marca">Marca</label><input id="marca" maxlength="60">
+<label class="f" for="desc">Descripción (opcional)</label><textarea id="desc" rows="3" maxlength="300"></textarea>
+<div class="g2"><div><label class="f" for="precio">Precio (vacío = a consultar)</label><input id="precio" type="number" step="any" min="0" inputmode="decimal"></div><div><label class="f" for="cat">Sección</label><select id="cat"></select></div></div>
+<label class="f" for="orden">Posición dentro de la sección (número bajo = primero)</label><input id="orden" type="number" value="0">
+<div class="swr"><label class="sw"><input id="vis" type="checkbox" checked><i></i><span>Visible en la tienda</span></label><label class="sw"><input id="ago" type="checkbox"><i></i><span>Agotado</span></label><label class="sw"><input id="rec" type="checkbox"><i></i><span>Recomendado</span></label></div></div>
+<div class="pfoot"><button class="bt" type="button" data-close>Cancelar</button><button class="bt pri" id="savep" type="submit">Guardar producto</button></div></form>
+<form class="pf" id="fsec" hidden><div class="pb"><label class="f" for="sn">Nombre de la sección</label><input id="sn" maxlength="40" placeholder="Ej.: Relojes">
+<div class="swr"><label class="sw"><input id="sv" type="checkbox" checked><i></i><span>Visible en la tienda</span></label></div></div>
+<div class="pfoot"><button class="bt" type="button" data-close>Cancelar</button><button class="bt pri" type="submit">Guardar sección</button></div></form>
+<form class="pf" id="fban" hidden><div class="pb"><label class="f">Imagen</label><label class="dz" id="dzb"><input type="file" accept="image/*" hidden><img alt=""><span class="dzt" data-ic="image">Arrastra una imagen o toca para elegir</span></label>
+<label class="f" for="bt">Título (opcional)</label><input id="bt" maxlength="60"><label class="f" for="bs">Subtítulo (opcional)</label><input id="bs" maxlength="100">
+<label class="f" for="bb">Texto del botón (opcional)</label><input id="bb" maxlength="24" placeholder="Ej.: Ver ahora"><label class="f" for="bl">El botón lleva a</label><select id="bl"></select>
+<p class="sub" style="margin-top:8px">El botón solo aparece si pones texto y enlace.</p><div class="swr"><label class="sw"><input id="bv" type="checkbox" checked><i></i><span>Visible</span></label></div></div>
+<div class="pfoot"><button class="bt" type="button" data-close>Cancelar</button><button class="bt pri" id="saveb" type="submit">Guardar imagen</button></div></form></aside>
+
+<script>
+const { SUPABASE_URL, SUPABASE_ANON_KEY } = window.ZD_CONFIG || {};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC = { home:'M3 11l9-8 9 8M5 10v10h14V10', box:'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8', grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', image:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M9 9.5h.01',
+  palette:'M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 11c0-4.4-4-8-9-8zM7.5 12h.01M10 8h.01M14 8h.01', sliders:'M4 7h9M17 7h3M4 17h3M11 17h9M13 4v6M7 14v6', ext:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', out:'M9 4H4v16h5M16 8l4 4-4 4M20 12H9', plus:'M12 5v14M5 12h14', edit:'M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4',
+  trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z', up:'M6 15l6-6 6 6', down:'M6 9l6 6 6-6', menu:'M4 7h16M4 12h16M4 17h16', close:'M6 6l12 12M18 6L6 18',
+  alert:'M12 4l9 16H3L12 4zM12 10v4M12 17h.01', check:'M5 12l4 4 10-10', eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', eyeoff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.5 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 4-.8M9.9 9.9a3 3 0 0 0 4.2 4.2' };
+const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const paint = r => (r || document).querySelectorAll('[data-ic]').forEach(e => { if (!e.dataset.done) { e.insertAdjacentHTML('afterbegin', ic(e.dataset.ic)); e.dataset.done = 1 } });
+paint();
+$$('.pw').forEach(w => { const i = w.querySelector('input'), b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.innerHTML = ic('eye'); b.setAttribute('aria-label', 'Mostrar contraseña');
+  b.onclick = () => { const v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.innerHTML = ic(v ? 'eyeoff' : 'eye'); b.setAttribute('aria-label', v ? 'Ocultar contraseña' : 'Mostrar contraseña') }; w.appendChild(b) });
+
+/* selectores propios */
+const dsc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+function enhance(sel) {
+  const w = document.createElement('div'), b = document.createElement('button'), m = document.createElement('div'); let hi = -1;
+  w.className = 'cs'; b.type = 'button'; b.className = 'cs-b'; b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false'); m.className = 'cs-m'; m.setAttribute('role', 'listbox');
+  sel.parentNode.insertBefore(w, sel); w.append(sel, b, m); sel.classList.add('cs-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+  const its = () => [...m.querySelectorAll('.cs-o')], isOpen = () => m.classList.contains('on');
+  const item = o => `<div class="cs-o" role="option" data-v="${esc(o.value)}">${esc(o.textContent)}</div>`;
+  const upd = () => { const o = sel.options[sel.selectedIndex]; b.innerHTML = `<span>${esc(o ? o.textContent : 'Elegir…')}</span>${ic('down')}`; its().forEach(d => { const on = d.dataset.v === dsc.get.call(sel); d.classList.toggle('on', on); d.setAttribute('aria-selected', on) }) };
+  const build = () => { m.innerHTML = [...sel.children].map(n => n.tagName === 'OPTGROUP' ? `<div class="cs-g">${esc(n.label)}</div>` + [...n.children].map(item).join('') : item(n)).join(''); upd() };
+  const close = () => { if (!isOpen()) return; m.classList.remove('on'); w.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); w.appendChild(m) };
+  const hl = i => { const a = its(); hi = Math.max(0, Math.min(a.length - 1, i)); a.forEach((d, k) => d.classList.toggle('hl', k === hi)); a[hi]?.scrollIntoView({ block: 'nearest' }) };
+  const open = () => { document.body.appendChild(m); m.classList.add('on'); w.classList.add('open'); b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(), down = innerHeight - r.bottom > 230 || r.top < 230;
+    Object.assign(m.style, { left: r.left + 'px', width: r.width + 'px', maxHeight: '260px', top: down ? r.bottom + 6 + 'px' : 'auto', bottom: down ? 'auto' : innerHeight - r.top + 6 + 'px' });
+    hl(its().findIndex(d => d.classList.contains('on'))) };
+  b.onclick = () => isOpen() ? close() : open();
+  m.onclick = e => { const d = e.target.closest('.cs-o'); if (!d) return; sel.value = d.dataset.v; ['input', 'change'].forEach(t => sel.dispatchEvent(new Event(t, { bubbles: true }))); close(); b.focus() };
+  b.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); isOpen() ? hl(hi + (e.key === 'ArrowDown' ? 1 : -1)) : open() }
+    else if (e.key === 'Enter' && isOpen() && hi >= 0) { e.preventDefault(); its()[hi].click() } else if (e.key === 'Escape' && isOpen()) { e.stopPropagation(); close() } };
+  document.addEventListener('click', e => { if (isOpen() && !m.contains(e.target) && !b.contains(e.target)) close() });
+  addEventListener('resize', close); addEventListener('scroll', e => { if (isOpen() && !m.contains(e.target)) close() }, true);
+  Object.defineProperty(sel, 'value', { get() { return dsc.get.call(sel) }, set(v) { dsc.set.call(sel, v); upd() }, configurable: true });
+  new MutationObserver(build).observe(sel, { childList: true, subtree: true }); build();
+}
+$$('select').forEach(enhance);
+
+let sb, cats = [], prods = [], bans = [], cfg = null, me = '', cur = 'home', editP = null, editS = null, editB = null, fileP = null, fileB = null, fileL = null, fileF = null, tt;
+const LOC = { COP:'es-CO', EUR:'es-ES', USD:'en-US', MXN:'es-MX', ARS:'es-AR', PEN:'es-PE', CLP:'es-CL' };
+const money = n => new Intl.NumberFormat(LOC[cfg?.moneda || 'COP'] || 'es', { style:'currency', currency: cfg?.moneda || 'COP', maximumFractionDigits: 0 }).format(n);
+const url = p => p ? sb.storage.from('productos').getPublicUrl(p).data.publicUrl : '';
+const catName = s => cats.find(c => c.slug === s)?.nombre || s;
+const toast = (m, err) => { const e = $('#toast'); e.textContent = m; e.className = (err ? 'err ' : '') + 'on'; clearTimeout(tt); tt = setTimeout(() => e.className = '', 3800) };
+const ask = (q, ok = 'Eliminar') => new Promise(r => { $('#dq').textContent = q; $('#dyes').textContent = ok; const d = $('#dlg'); d.showModal(); $('#dyes').onclick = () => { d.close(); r(true) }; $('#dno').onclick = () => { d.close(); r(false) }; d.oncancel = () => r(false) });
+const slug = n => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function uniqueSlug(n) { let s = slug(n) || 'seccion'; if (s === 'inicio') s = 'inicio-1'; const b = s; let i = 2; while (cats.some(c => c.slug === s)) s = b + '-' + i++; return s }
+
+/* navegación */
+const TITLES = { home:'Resumen', prod:'Productos', sec:'Secciones', ban:'Portada', brand:'Marca', aj:'Ajustes' };
+const ACT = { prod:`<button class="bt pri" data-do="newp">${ic('plus')}Añadir producto</button>`, sec:`<button class="bt pri" data-do="news">${ic('plus')}Nueva sección</button>`, ban:`<button class="bt pri" data-do="newb">${ic('plus')}Añadir imagen</button>` };
+const closeSide = () => { $('#side').classList.remove('open'); $('#scrim').classList.remove('on') };
+function go(v) { cur = v; $$('.mi[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); Object.keys(TITLES).forEach(k => $('#v-' + k).hidden = k !== v);
+  $('#ttl').textContent = TITLES[v]; $('#tact').innerHTML = ACT[v] || ''; closeSide(); scrollTo(0, 0) }
+function showPanel(f, t) { $('#ptitle').textContent = t; ['fprod', 'fsec', 'fban'].forEach(i => $('#' + i).hidden = i !== f); $('#panel').classList.add('open'); $('#pscrim').classList.add('on'); $('#panel .pb:not([hidden])') }
+const closePanel = () => { $('#panel').classList.remove('open'); $('#pscrim').classList.remove('on') };
+function doAct(a) { if (a === 'newp') openP(); else if (a === 'news') openS(); else if (a === 'newb') openB(); else if (a.startsWith('go:')) go(a.slice(3)); else if (a.startsWith('filter:')) { go('prod'); $('#fe').value = a.slice(7) === 'todos' ? '' : a.slice(7); $('#fs').value = ''; $('#q').value = ''; renderProd() } }
+
+/* carga */
+async function enter() {
+  const { data: ok, error } = await sb.rpc('is_admin');
+  if (error) { await sb.auth.signOut(); show('login'); return toast('No se pudo comprobar el permiso: ' + error.message, 1) }
+  if (!ok) { await sb.auth.signOut(); show('login'); return toast('Esta cuenta no tiene permisos de administrador.', 1) }
+  me = (await sb.auth.getUser()).data.user?.email || ''; $('#me').textContent = me; $('#me2').textContent = me;
+  if (await loadAll()) { go('home'); show('app') } else { await sb.auth.signOut(); show('login') }
+}
+const show = v => ['login', 'recover', 'newpw', 'app'].forEach(k => $('#' + k).hidden = k !== v);
+async function loadAll() {
+  const [c, p, a, bn] = await Promise.all([sb.from('categorias').select('*').order('orden').order('nombre'), sb.from('productos').select('*').order('orden').order('nombre'),
+    sb.from('ajustes').select('*').eq('id', 1).maybeSingle(), sb.from('banners').select('*').order('orden')]);
+  const er = c.error || p.error || a.error || bn.error;
+  if (er) { toast(er.message + (/categorias|ajustes|banners|destacado|logo_path|favicon_path/.test(er.message) ? ' (¿Ejecutaste las migraciones SQL?)' : ''), 1); return false }
+  cats = c.data; prods = p.data; cfg = a.data; bans = bn.data; applyBrand();
+  const f = $('#fs').value; $('#fs').innerHTML = '<option value="">Todas las secciones</option>' + cats.map(x => `<option value="${esc(x.slug)}">${esc(x.nombre)}</option>`).join(''); $('#fs').value = f;
+  $('#cat').innerHTML = cats.map(x => `<option value="${esc(x.slug)}">${esc(x.nombre)}</option>`).join('');
+  $('#bl').innerHTML = '<option value="">Sin enlace</option><optgroup label="Secciones">' + cats.map(x => `<option value="#${esc(x.slug)}">${esc(x.nombre)}</option>`).join('') + '</optgroup><optgroup label="Productos">' + prods.map(x => `<option value="#p-${x.id}">${esc(x.nombre)}</option>`).join('') + '</optgroup>';
+  $('#aw').value = cfg?.whatsapp || ''; $('#am').value = cfg?.moneda || 'COP'; $('#tw').href = 'https://wa.me/' + (cfg?.whatsapp || '');
+  renderHome(); renderProd(); renderSec(); renderBan(); return true;
+}
+
+/* resumen */
+function renderHome() {
+  const vis = prods.filter(p => p.visible).length, ago = prods.filter(p => p.agotado).length, bv = bans.filter(b => b.visible).length;
+  $('#stats').innerHTML = [['box', 'Productos', prods.length, `${vis} visibles`, 'prod'], ['alert', 'Agotados', ago, ago ? 'Revisa tu stock' : 'Todo disponible', 'prod'], ['grid', 'Secciones', cats.length, 'En la tienda', 'sec'], ['image', 'Portada', bv, bv === 1 ? 'imagen visible' : 'imágenes visibles', 'ban']]
+    .map(([i, t, n, s, v]) => `<button class="st" data-go="${v}">${ic(i)}<b>${n}</b><span>${t} · ${s}</span></button>`).join('');
+  const sf = prods.filter(p => !p.imagen_path).length, sp = prods.filter(p => p.precio == null).length, rc = prods.filter(p => p.destacado && p.visible).length, tips = [];
+  if (!prods.length) tips.push(['Aún no hay productos', 'Añade el primero para que la tienda se vea completa.', 'newp', 'Añadir producto']);
+  if (sf) tips.push([`${sf} producto${sf > 1 ? 's' : ''} sin foto`, 'Con foto se vende mucho más.', 'filter:sinfoto', 'Revisar']);
+  if (sp) tips.push([`${sp} sin precio`, 'Se mostrarán como "Precio a consultar".', 'filter:sinprecio', 'Revisar']);
+  if (prods.length && !rc) tips.push(['Sin productos recomendados', 'Márcalos con la estrella para que salgan en "Lo más recomendado".', 'go:prod', 'Ir a productos']);
+  if (!bv) tips.push(['La portada no tiene imágenes', 'El carrusel es lo primero que ve el cliente.', 'newb', 'Añadir imagen']);
+  if (!cfg?.whatsapp) tips.push(['Falta el WhatsApp de pedidos', 'Sin número, el cliente tendrá que elegir el contacto a mano.', 'go:aj', 'Configurar']);
+  $('#tips').innerHTML = tips.map(([t, d, a, b]) => `<div class="tip">${ic('alert')}<div><b>${t}</b><small>${d}</small></div><button class="bt" data-do="${esc(a)}">${b}</button></div>`).join('') || `<div class="ok">${ic('check')}Todo en orden. Tu tienda está lista para vender.</div>`;
+  $('#recent').innerHTML = [...prods].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 5).map(p => `<div class="mini">${p.imagen_path ? `<img src="${esc(url(p.imagen_path))}" alt="">` : '<div class="ph"></div>'}<div><b>${esc(p.nombre)}</b><small>${esc(catName(p.categoria))} · ${p.precio == null ? 'A consultar' : money(p.precio)}</small></div></div>`).join('') || '<p class="sub">Todavía no hay productos.</p>';
+}
+
+/* productos */
+const okEstado = (p, f) => !f || ({ sinfoto: !p.imagen_path, sinprecio: p.precio == null, agotado: p.agotado, oculto: !p.visible, rec: p.destacado })[f];
+function renderProd() {
+  const q = $('#q').value.trim().toLowerCase(), fs = $('#fs').value, fe = $('#fe').value, idx = s => cats.findIndex(c => c.slug === s);
+  const d = prods.filter(p => (!fs || p.categoria === fs) && (!q || (p.nombre + ' ' + (p.marca || '')).toLowerCase().includes(q)) && okEstado(p, fe)).sort((a, b) => idx(a.categoria) - idx(b.categoria) || a.orden - b.orden);
+  $('#cnt').textContent = `${d.length} de ${prods.length} productos`;
+  $('#plist').innerHTML = d.length ? d.map(p => `<div class="pr">${p.imagen_path ? `<img class="th" src="${esc(url(p.imagen_path))}" alt="" loading="lazy">` : `<div class="th">${ic('image')}</div>`}
+    <div class="pn"><b>${esc(p.nombre)}</b><small>${esc([p.marca, catName(p.categoria)].filter(Boolean).join(' · '))}</small></div>
+    <div class="pp">${p.precio == null ? '<span class="mut">A consultar</span>' : money(p.precio)}</div>
+    <div class="sws"><label class="sw"><input type="checkbox" data-f="visible" data-id="${p.id}"${p.visible ? ' checked' : ''}><i></i><span>Visible</span></label><label class="sw"><input type="checkbox" data-f="agotado" data-id="${p.id}"${p.agotado ? ' checked' : ''}><i></i><span>Agotado</span></label></div>
+    <div class="acts"><button class="ib2${p.destacado ? ' on' : ''}" data-star="${p.id}" title="Recomendado" aria-label="Recomendado">${ic('star')}</button><button class="ib2" data-ep="${p.id}" title="Editar" aria-label="Editar">${ic('edit')}</button><button class="ib2 d" data-dp="${p.id}" title="Eliminar" aria-label="Eliminar">${ic('trash')}</button></div></div>`).join('')
+    : `<div class="empty">${ic('box')}<p>${prods.length ? 'No hay productos con ese filtro.' : 'Todavía no has añadido productos.'}</p>${prods.length ? '' : `<button class="bt pri" data-do="newp">${ic('plus')}Añadir el primero</button>`}</div>`;
+}
+async function setField(id, f, v) { const p = prods.find(x => x.id === id), { error } = await sb.from('productos').update({ [f]: v }).eq('id', id); if (error) { toast(error.message, 1); return false } p[f] = v; renderHome(); toast('Guardado'); return true }
+function drop(z, onf) {
+  const zone = $(z), inp = zone.querySelector('input'), pv = zone.querySelector('img');
+  const set = f => { if (!f || !f.type.startsWith('image/')) return toast('Elige un archivo de imagen.', 1); onf(f); pv.src = URL.createObjectURL(f); zone.classList.add('has') };
+  inp.onchange = () => set(inp.files[0]);
+  ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('over') }));
+  ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('over') }));
+  zone.addEventListener('drop', e => set(e.dataTransfer.files[0]));
+}
+const resetDz = (z, src) => { const zone = $(z); zone.querySelector('input').value = ''; const i = zone.querySelector('img'); if (src) { i.src = src; zone.classList.add('has') } else { i.removeAttribute('src'); zone.classList.remove('has') } };
+drop('#dzp', f => fileP = f); drop('#dzb', f => fileB = f);
+function openP(p) {
+  if (!cats.length) return toast('Primero crea una sección.', 1);
+  editP = p || null; fileP = null; $('#nombre').value = p?.nombre || ''; $('#marca').value = p?.marca || ''; $('#desc').value = p?.descripcion || ''; $('#precio').value = p?.precio ?? '';
+  $('#cat').value = p?.categoria || $('#fs').value || cats[0].slug; $('#orden').value = p?.orden ?? 0; $('#vis').checked = p ? p.visible : true; $('#ago').checked = !!p?.agotado; $('#rec').checked = !!p?.destacado;
+  resetDz('#dzp', p?.imagen_path ? url(p.imagen_path) : ''); showPanel('fprod', p ? 'Editar producto' : 'Nuevo producto');
+}
+async function compress(f, max = 1200, q = .85, o = {}) {
+  const b = await createImageBitmap(f); let sx = 0, sy = 0, sw = b.width, sh = b.height;
+  if (o.square) { const m = Math.min(sw, sh); sx = (sw - m) / 2; sy = (sh - m) / 2; sw = sh = m }
+  const s = Math.min(1, max / Math.max(sw, sh)), c = document.createElement('canvas'); c.width = Math.round(sw * s); c.height = Math.round(sh * s);
+  c.getContext('2d').drawImage(b, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  const to = (type, k) => new Promise(r => c.toBlob(r, type, k)); let blob = await to('image/webp', q);
+  if (!blob || blob.type !== 'image/webp') blob = await to(o.fb || 'image/jpeg', q); return blob;
+}
+async function subir(file, dir, max, q, o) { const blob = await compress(file, max, q, o), np = dir + crypto.randomUUID() + (blob.type === 'image/webp' ? '.webp' : blob.type === 'image/png' ? '.png' : '.jpg');
+  const { error } = await sb.storage.from('productos').upload(np, blob, { contentType: blob.type }); if (error) throw error; return np }
+const borrar = p => p && sb.storage.from('productos').remove([p]);
+$('#fprod').onsubmit = async e => {
+  e.preventDefault(); const nombre = $('#nombre').value.trim(); if (!nombre) return toast('Falta el nombre.', 1);
+  const btn = $('#savep'); btn.disabled = true;
+  try {
+    let path = editP?.imagen_path || null, old = null; if (fileP) { old = path; path = await subir(fileP, '', 1200, .85) }
+    const row = { nombre, marca: $('#marca').value.trim() || null, descripcion: $('#desc').value.trim() || null, precio: $('#precio').value === '' ? null : Number($('#precio').value), categoria: $('#cat').value,
+      orden: parseInt($('#orden').value) || 0, visible: $('#vis').checked, agotado: $('#ago').checked, destacado: $('#rec').checked, imagen_path: path };
+    const { error } = editP ? await sb.from('productos').update(row).eq('id', editP.id) : await sb.from('productos').insert(row); if (error) throw error;
+    await borrar(old); toast('Producto guardado'); closePanel(); await loadAll();
+  } catch (er) { toast(er.message || 'No se pudo guardar.', 1) } finally { btn.disabled = false }
+};
+
+/* secciones y portada con orden por flechas */
+async function mover(tabla, lista, key, id, dir) {
+  const arr = [...lista], i = arr.findIndex(x => x[key] === id), j = i + dir; if (j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  const rs = await Promise.all(arr.map((x, k) => [x, k + 1]).filter(([x, n]) => x.orden !== n).map(([x, n]) => sb.from(tabla).update({ orden: n }).eq(key, x[key])));
+  const er = rs.find(r => r.error); if (er) return toast(er.error.message, 1); await loadAll();
+}
+const arrows = (k, id, i, n) => `<button class="ib2" data-mv="${k}:${id}:-1" ${i ? '' : 'disabled'} aria-label="Subir">${ic('up')}</button><button class="ib2" data-mv="${k}:${id}:1" ${i < n - 1 ? '' : 'disabled'} aria-label="Bajar">${ic('down')}</button>`;
+function renderSec() {
+  $('#slist').innerHTML = cats.map((c, i) => { const n = prods.filter(p => p.categoria === c.slug).length;
+    return `<div class="pr" style="grid-template-columns:minmax(0,1fr) auto auto"><div class="pn"><b>${esc(c.nombre)}</b><small>${n} ${n === 1 ? 'producto' : 'productos'}</small></div>
+    <label class="sw"><input type="checkbox" data-sf="${esc(c.slug)}"${c.visible ? ' checked' : ''}><i></i><span>Visible</span></label>
+    <div class="acts">${arrows('s', c.slug, i, cats.length)}<button class="ib2" data-es="${esc(c.slug)}" aria-label="Editar">${ic('edit')}</button><button class="ib2 d" data-ds="${esc(c.slug)}" aria-label="Eliminar">${ic('trash')}</button></div></div>` }).join('')
+    || `<div class="empty">${ic('grid')}<p>Todavía no hay secciones.</p><button class="bt pri" data-do="news">${ic('plus')}Crear sección</button></div>`;
+}
+function openS(c) { editS = c || null; $('#sn').value = c?.nombre || ''; $('#sv').checked = c ? c.visible : true; showPanel('fsec', c ? 'Editar sección' : 'Nueva sección') }
+$('#fsec').onsubmit = async e => {
+  e.preventDefault(); const nombre = $('#sn').value.trim(); if (!nombre) return toast('Falta el nombre.', 1); const row = { nombre, visible: $('#sv').checked };
+  const { error } = editS ? await sb.from('categorias').update(row).eq('slug', editS.slug) : await sb.from('categorias').insert({ ...row, slug: uniqueSlug(nombre), orden: cats.length + 1 });
+  if (error) return toast(error.message, 1); toast('Sección guardada'); closePanel(); loadAll();
+};
+function renderBan() {
+  $('#blist').innerHTML = bans.map((b, i) => `<div class="bn"><img src="${esc(url(b.imagen_path))}" alt="" loading="lazy"><div><b>${esc(b.titulo || '(sin título)')}</b>${!b.visible ? '<span class="chip">Oculta</span>' : ''}</div>
+    <div style="padding-top:0;justify-content:space-between"><label class="sw"><input type="checkbox" data-bf="${b.id}"${b.visible ? ' checked' : ''}><i></i><span>Visible</span></label><span class="acts">${arrows('b', b.id, i, bans.length)}<button class="ib2" data-eb="${b.id}" aria-label="Editar">${ic('edit')}</button><button class="ib2 d" data-db="${b.id}" aria-label="Eliminar">${ic('trash')}</button></span></div></div>`).join('')
+    || `<div class="empty" style="grid-column:1/-1">${ic('image')}<p>La portada todavía no tiene imágenes.</p><button class="bt pri" data-do="newb">${ic('plus')}Añadir la primera</button></div>`;
+}
+function openB(b) {
+  editB = b || null; fileB = null; $('#bt').value = b?.titulo || ''; $('#bs').value = b?.subtitulo || ''; $('#bb').value = b?.boton || ''; $('#bl').value = b?.enlace || ''; $('#bv').checked = b ? b.visible : true;
+  resetDz('#dzb', b ? url(b.imagen_path) : ''); showPanel('fban', b ? 'Editar imagen' : 'Nueva imagen');
+}
+$('#fban').onsubmit = async e => {
+  e.preventDefault(); if (!editB && !fileB) return toast('Elige una imagen.', 1); const btn = $('#saveb'); btn.disabled = true;
+  try {
+    let path = editB?.imagen_path, old = null; if (fileB) { old = path; path = await subir(fileB, 'banners/', 1800, .82) }
+    const row = { titulo: $('#bt').value.trim() || null, subtitulo: $('#bs').value.trim() || null, boton: $('#bb').value.trim() || null, enlace: $('#bl').value || null, visible: $('#bv').checked, imagen_path: path };
+    if (!editB) row.orden = bans.length + 1;
+    const { error } = editB ? await sb.from('banners').update(row).eq('id', editB.id) : await sb.from('banners').insert(row); if (error) throw error;
+    await borrar(old); toast('Imagen guardada'); closePanel(); await loadAll();
+  } catch (er) { toast(er.message || 'No se pudo guardar.', 1) } finally { btn.disabled = false }
+};
+
+/* ajustes */
+$('#af').onsubmit = async e => {
+  e.preventDefault(); const w = $('#aw').value.replace(/\D/g, '');
+  if (w && (w.length < 8 || w.length > 15)) return toast('El WhatsApp debe incluir el código de país y tener entre 8 y 15 dígitos.', 1);
+  const { error } = await sb.from('ajustes').upsert({ id: 1, whatsapp: w || null, moneda: $('#am').value, updated_at: new Date().toISOString() });
+  error ? toast(error.message, 1) : (toast('Ajustes guardados'), loadAll());
+};
+$('#pf').onsubmit = async e => {
+  e.preventDefault(); const a = $('#p0').value, n = $('#p1').value, r = $('#p2').value;
+  if (n.length < 8) return toast('La nueva contraseña debe tener al menos 8 caracteres.', 1);
+  if (n !== r) return toast('Las contraseñas nuevas no coinciden.', 1);
+  if (n === a) return toast('La nueva contraseña debe ser distinta de la actual.', 1);
+  const v = await sb.auth.signInWithPassword({ email: me, password: a }); if (v.error) return toast('La contraseña actual no es correcta.', 1);
+  const { error } = await sb.auth.updateUser({ password: n }); if (error) return toast(error.message, 1); e.target.reset(); toast('Contraseña cambiada');
+};
+
+/* marca: logo y favicon */
+function applyBrand() {
+  const l = cfg?.logo_path ? url(cfg.logo_path) : '../logo.webp', f = cfg?.favicon_path ? url(cfg.favicon_path) : '../favicon.png';
+  $$('.sbb img,.lc img,#lp').forEach(i => i.src = l); $$('#fp,#fpt').forEach(i => i.src = f);
+  $$('link[rel=icon]').forEach(k => { k.removeAttribute('type'); k.href = f }); $('#resetlogo').hidden = !cfg?.logo_path; $('#resetfav').hidden = !cfg?.favicon_path;
+}
+async function brandBoot() { const { data } = await sb.from('ajustes').select('logo_path,favicon_path').eq('id', 1).maybeSingle(); if (data) { cfg = Object.assign(cfg || {}, data); applyBrand() } }
+drop('#dzl', f => fileL = f); drop('#dzf', f => fileF = f);
+async function saveBrand(k) {
+  const f = k === 'logo' ? fileL : fileF; if (!f) return toast('Elige una imagen primero.', 1); const btn = $(k === 'logo' ? '#savelogo' : '#savefav'); btn.disabled = true;
+  try {
+    const path = await subir(f, 'brand/', k === 'logo' ? 800 : 256, .9, k === 'logo' ? { fb: 'image/png' } : { square: true, fb: 'image/png' }), old = cfg?.[k + '_path'];
+    const { error } = await sb.from('ajustes').upsert({ id: 1, [k + '_path']: path }); if (error) { await borrar(path); throw error }
+    await borrar(old); k === 'logo' ? fileL = null : fileF = null; resetDz(k === 'logo' ? '#dzl' : '#dzf', ''); toast(k === 'logo' ? 'Logo actualizado' : 'Favicon actualizado'); await loadAll();
+  } catch (er) { toast(er.message || 'No se pudo guardar.', 1) } finally { btn.disabled = false }
+}
+async function resetBrand(k) {
+  if (!await ask(k === 'logo' ? '¿Volver al logo original?' : '¿Volver al favicon original?', 'Restaurar')) return; const old = cfg?.[k + '_path'];
+  const { error } = await sb.from('ajustes').upsert({ id: 1, [k + '_path']: null }); if (error) return toast(error.message, 1); await borrar(old); toast('Restaurado'); loadAll();
+}
+$('#savelogo').onclick = () => saveBrand('logo'); $('#savefav').onclick = () => saveBrand('favicon'); $('#resetlogo').onclick = () => resetBrand('logo'); $('#resetfav').onclick = () => resetBrand('favicon');
+
+/* eventos */
+document.addEventListener('click', async e => {
+  const t = e.target, g = n => t.closest(n);
+  const d = g('[data-do]'); if (d) return doAct(d.dataset.do);
+  const v = g('[data-v]'); if (v) return go(v.dataset.v);
+  const gg = g('[data-go]'); if (gg) return go(gg.dataset.go);
+  if (g('[data-close]') || g('#pclose') || t.id === 'pscrim') return closePanel();
+  if (t.id === 'scrim') return closeSide(); if (g('#burger')) { $('#side').classList.add('open'); $('#scrim').classList.add('on'); return }
+  const star = g('[data-star]'); if (star) { const p = prods.find(x => x.id === star.dataset.star); if (await setField(p.id, 'destacado', !p.destacado)) renderProd(); return }
+  const ep = g('[data-ep]'); if (ep) return openP(prods.find(x => x.id === ep.dataset.ep));
+  const dp = g('[data-dp]'); if (dp) { const p = prods.find(x => x.id === dp.dataset.dp); if (!await ask(`¿Eliminar "${p.nombre}"? No se puede deshacer.`)) return;
+    const { error } = await sb.from('productos').delete().eq('id', p.id); if (error) return toast(error.message, 1); await borrar(p.imagen_path); toast('Producto eliminado'); return loadAll() }
+  const es = g('[data-es]'); if (es) return openS(cats.find(x => x.slug === es.dataset.es));
+  const ds = g('[data-ds]'); if (ds) { const c = cats.find(x => x.slug === ds.dataset.ds), n = prods.filter(p => p.categoria === c.slug).length;
+    if (n) return toast(`"${c.nombre}" tiene ${n} producto${n === 1 ? '' : 's'}. Muévelos a otra sección o elimínalos antes.`, 1);
+    if (!await ask(`¿Eliminar la sección "${c.nombre}"?`)) return; const { error } = await sb.from('categorias').delete().eq('slug', c.slug); if (error) return toast(error.message, 1); toast('Sección eliminada'); return loadAll() }
+  const eb = g('[data-eb]'); if (eb) return openB(bans.find(x => x.id === eb.dataset.eb));
+  const db = g('[data-db]'); if (db) { const b = bans.find(x => x.id === db.dataset.db); if (!await ask('¿Eliminar esta imagen de la portada?')) return;
+    const { error } = await sb.from('banners').delete().eq('id', b.id); if (error) return toast(error.message, 1); await borrar(b.imagen_path); toast('Imagen eliminada'); return loadAll() }
+  const mv = g('[data-mv]'); if (mv) { const [k, id, dir] = mv.dataset.mv.split(':'); return k === 's' ? mover('categorias', cats, 'slug', id, +dir) : mover('banners', bans, 'id', id, +dir) }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset.f) { const ok = await setField(t.dataset.id, t.dataset.f, t.checked); if (!ok) t.checked = !t.checked }
+  if (t.dataset.sf) { const { error } = await sb.from('categorias').update({ visible: t.checked }).eq('slug', t.dataset.sf); error ? (toast(error.message, 1), t.checked = !t.checked) : (toast('Guardado'), cats.find(c => c.slug === t.dataset.sf).visible = t.checked) }
+  if (t.dataset.bf) { const { error } = await sb.from('banners').update({ visible: t.checked }).eq('id', t.dataset.bf); error ? (toast(error.message, 1), t.checked = !t.checked) : (toast('Guardado'), bans.find(b => b.id === t.dataset.bf).visible = t.checked, renderHome()) }
+});
+['q', 'fs', 'fe'].forEach(i => $('#' + i).addEventListener('input', renderProd));
+addEventListener('keydown', e => { if (e.key === 'Escape') { closePanel(); closeSide() } });
+$('#out').onclick = async () => { await sb.auth.signOut(); show('login') };
+$('#lf').onsubmit = async e => {
+  e.preventDefault(); if (!sb) return toast('Falta configurar config.js', 1); $('#go').disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $('#em').value.trim().toLowerCase(), password: $('#pw').value }); $('#go').disabled = false;
+  error ? toast(error.message === 'Invalid login credentials' ? 'Correo o contraseña incorrectos.' : 'Error de acceso: ' + error.message, 1) : enter();
+};
+const isRec = /type=recovery/.test(location.hash), linkErr = /error_code=/.test(location.hash);
+$('#forgot').onclick = () => { $('#re').value = $('#em').value; show('recover') }; $('#rback').onclick = () => show('login');
+$('#rf').onsubmit = async e => {
+  e.preventDefault(); if (!sb) return toast('Falta configurar config.js', 1); const b = $('#rsend'); b.disabled = true;
+  const { error } = await sb.auth.resetPasswordForEmail($('#re').value.trim().toLowerCase(), { redirectTo: location.origin + location.pathname }); b.disabled = false;
+  if (error) return toast(/rate|limit|seconds/i.test(error.message) ? 'Espera un minuto antes de pedir otro enlace.' : error.message, 1);
+  toast('Si el correo existe, te hemos enviado un enlace. Revisa también el spam.'); show('login');
+};
+$('#nf').onsubmit = async e => {
+  e.preventDefault(); const a = $('#n1').value, b = $('#n2').value;
+  if (a.length < 8) return toast('La contraseña debe tener al menos 8 caracteres.', 1); if (a !== b) return toast('Las contraseñas no coinciden.', 1);
+  const { error } = await sb.auth.updateUser({ password: a }); if (error) return toast(error.message, 1);
+  history.replaceState(null, '', location.pathname); toast('Contraseña actualizada'); enter();
+};
+if (!window.supabase || !SUPABASE_URL || SUPABASE_URL.includes('TU-PROYECTO') || SUPABASE_ANON_KEY.includes('TU_CLAVE')) { show('login'); toast('Falta rellenar config.js con la URL y la clave anon de Supabase.', 1) }
+else { sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); brandBoot(); sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') show('newpw') });
+  sb.auth.getSession().then(({ data }) => isRec ? show('newpw') : data.session ? enter() : (show(linkErr ? 'recover' : 'login'), linkErr && toast('El enlace ha caducado o ya se usó. Pide uno nuevo.', 1))) }
+</script></body></html>

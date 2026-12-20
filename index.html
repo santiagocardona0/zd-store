@@ -1,0 +1,294 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZD Store | Catálogo</title>
+<meta name="description" content="ZD Store: perfumería y moda masculina. Mira el catálogo, elige tus perfumes y haz tu pedido por WhatsApp.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:title" content="ZD Store | Perfumería y moda masculina"><meta property="og:description" content="Catálogo de perfumes. Pide por WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--p:#E733DE;color-scheme:dark}*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:#000;color:#fff;font:400 21px/1.4 'Bebas Neue','Arial Narrow',sans-serif;letter-spacing:.06em;overflow-x:clip;max-width:100%}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2,h3{font-weight:400}h2{font:400 clamp(40px,7vw,96px)/1 'Permanent Marker',cursive;letter-spacing:0}
+/* entrada */
+#load{position:fixed;inset:0;z-index:50;pointer-events:none;display:grid;place-items:center;animation:gone 0s 3s forwards}
+#load::before,#load::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:#000;animation:1s 2s cubic-bezier(.76,0,.18,1) forwards}
+#load::before{top:0;animation-name:up}#load::after{bottom:0;animation-name:down}
+#load div{position:relative;z-index:1;text-align:center;animation:fade .5s 1.8s forwards}
+#load img{width:min(66vw,360px);mix-blend-mode:screen;animation:reveal 1.3s cubic-bezier(.7,0,.2,1) backwards}
+#load i{display:block;height:1px;background:#fff;animation:line 1.7s cubic-bezier(.7,0,.2,1) backwards}
+@keyframes reveal{from{clip-path:inset(100% 0 0 0);transform:scale(1.15)}to{clip-path:inset(0);transform:none}}
+@keyframes line{from{transform:scaleX(0)}}@keyframes fade{to{opacity:0;transform:translateY(-20px)}}
+@keyframes up{to{transform:translateY(-100%)}}@keyframes down{to{transform:translateY(100%)}}@keyframes gone{to{visibility:hidden}}
+.seen #load{display:none}
+/* cabecera */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 4vw 20px;background:linear-gradient(#000,#0000);transition:background .3s}
+nav.s{background:#000d;backdrop-filter:blur(10px);padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;font:400 26px/1 'Permanent Marker',cursive;letter-spacing:0;position:relative;z-index:22}
+.brand img{height:38px;width:auto;mix-blend-mode:screen}
+.ib{position:relative;z-index:22;width:44px;height:44px;display:grid;place-items:center;justify-self:start;margin-left:-8px}
+.ib svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:2px;right:0;min-width:19px;height:19px;border-radius:99px;background:var(--p);font:400 15px/19px 'Bebas Neue',sans-serif;padding:0 5px;text-align:center;letter-spacing:0}.badge[hidden]{display:none}
+.nr{justify-self:end;display:flex;align-items:center}#navl{display:flex;gap:26px}#navl a{opacity:.75;transition:opacity .3s}#navl a:hover{opacity:1}
+#burger{display:none}
+/* botones */
+.b{display:inline-block;text-align:center;font:400 19px/1.2 'Permanent Marker',cursive;letter-spacing:0;color:#fff;padding:14px 34px;background:linear-gradient(100deg,#fff 50%,var(--p) 50%) 100% 0/220% 100%;clip-path:polygon(4% 6%,99% 0,96% 92%,0 100%);transition:background-position .45s cubic-bezier(.7,0,.2,1),color .3s,rotate .3s}
+.b:hover{background-position:0 0;color:#000;rotate:-2deg}.b:disabled{opacity:.4;pointer-events:none}
+.b.o{background:#0000;clip-path:none;border:2px solid #fff;transition:background .3s,color .3s}.b.o:hover{background:#fff;color:#000;rotate:0deg}
+/* portada */
+.hero{position:relative;height:min(88svh,860px);min-height:520px;overflow:hidden;background:#0a0a0a}
+.hero.fb{display:grid;place-items:center}.hero.fb .lg{width:min(82vw,540px);mix-blend-mode:screen}
+.sl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}.sl.on{opacity:1;visibility:visible}
+.sl>img{width:100%;height:100%;object-fit:cover}.sl.on>img{animation:kb 9s ease-out forwards}@keyframes kb{from{scale:1.08}}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 32%,#000d)}
+.sc{position:absolute;z-index:2;left:7vw;right:7vw;bottom:16%;max-width:660px}
+.sc h2{font-size:clamp(44px,8vw,110px)}.sc p{font-size:clamp(20px,2.4vw,28px);opacity:.88;margin-top:10px}.sc .b{margin-top:22px}
+.ar{position:absolute;top:50%;translate:0 -50%;z-index:3;width:48px;height:48px;border-radius:50%;background:#0007;backdrop-filter:blur(6px);border:1px solid #fff4;display:grid;place-items:center;transition:background .3s}
+.ar:hover{background:var(--p)}.ar.l{left:2vw}.ar.r{right:2vw}.ar svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dots{position:absolute;z-index:3;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:4px}
+.dots button{width:36px;height:24px;position:relative}.dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:4px;background:#fff5}.dots .on::before{background:var(--p)}
+/* bloques y tarjetas */
+.blk{padding:12vh 4vw 0;max-width:1400px;margin:0 auto}.bh{margin-bottom:5vh}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:7vh 2.5vw}.grid>*{min-width:0}
+.card{text-align:center}.pl{display:block}
+.stage{height:clamp(220px,34svh,360px);display:grid;place-items:center;background:#f3f3f3;perspective:900px;overflow:hidden}
+.stage img{max-width:92%;max-height:92%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.ph{font:400 70px 'Permanent Marker',cursive;color:#0003;letter-spacing:0}
+.card h3{font:400 clamp(26px,2.6vw,34px)/1.1 'Bebas Neue',sans-serif;margin-top:14px;overflow-wrap:anywhere}
+.card p{opacity:.6;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.card .price{opacity:1;font-size:24px;margin-top:2px}
+.act .b,.act>button{margin-top:12px;padding:11px 26px;font-size:17px}.act>button:disabled{opacity:.4}
+.qty{display:inline-flex;align-items:center;border:1px solid #fff6;border-radius:99px;margin-top:12px;overflow:hidden}
+.qty button{width:44px;height:44px;font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:0}.qty button:hover{background:var(--p)}.qty b{min-width:36px;text-align:center;font:400 24px 'Bebas Neue',sans-serif}
+.covers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2vw}
+.cover{position:relative;height:min(70svh,640px);min-height:380px;overflow:hidden;display:block;background:radial-gradient(circle at 50% 42%,#4a1047,#0d030c 72%)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:scale .8s cubic-bezier(.2,.8,.2,1)}.cover:hover img{scale:1.06}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#000e)}
+.cover span{position:absolute;z-index:1;left:6%;right:6%;bottom:5%;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.cover b{font:400 clamp(38px,6vw,92px)/1 'Permanent Marker',cursive;letter-spacing:0;overflow-wrap:anywhere}
+.msg{grid-column:1/-1;text-align:center;opacity:.7;padding:12vh 0}
+.rv{opacity:0;translate:0 70px;transition:opacity 1s,translate 1.1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;translate:0}
+/* pie */
+footer{margin-top:16vh;border-top:1px solid #fff3;padding:10vh 4vw calc(5vh + env(safe-area-inset-bottom,0px))}
+.fi{max-width:1400px;margin:auto}.cta{text-align:center;padding-bottom:9vh;border-bottom:1px solid #fff2}.cta p{opacity:.65;margin:14px 0 24px}
+.fc{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6vw;padding:7vh 0}.fc img{height:60px;width:auto;mix-blend-mode:screen;margin-bottom:12px}.fc p,.fc a{opacity:.7;display:block;margin-bottom:8px}.fc a:hover{opacity:1}.fc h4{font:400 24px 'Permanent Marker',cursive;letter-spacing:0;margin-bottom:12px}
+.copy{opacity:.45;font-size:17px;text-align:center}
+/* vistas */
+.view{position:fixed;inset:0;z-index:25;background:#000;overflow:hidden auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top,0px)) 4vw 14vh;visibility:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.76,0,.18,1),visibility .8s}
+.view.open{visibility:visible;clip-path:inset(0)}#vprod{z-index:26}.view>h2,.rh{margin:6vh 0 4vh;max-width:1400px;margin-inline:auto}.view .grid{max-width:1400px;margin:auto}.view>.back{display:block;width:max-content}
+.view>.pv,.view>.rh{max-width:1200px}.rh{font-size:clamp(36px,5vw,64px);margin-top:12vh}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;margin:5vh auto 0;align-items:start}
+.pi{background:#f3f3f3;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}.pi img{width:100%;height:100%;object-fit:contain}
+.pd{animation:rise .7s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;translate:0 30px}}
+.pd .br{opacity:.6}.pd h1{font:400 clamp(48px,7vw,84px)/.95 'Bebas Neue',sans-serif;letter-spacing:.02em;margin:6px 0 12px;overflow-wrap:anywhere}.pd .pr{font-size:36px}
+.pd .ds{opacity:.75;margin:16px 0;white-space:pre-line}.pd .lb{font-size:18px;opacity:.6;margin-top:22px}
+.btns{display:grid;gap:12px;margin-top:20px}.av{display:flex;align-items:center;gap:10px;margin-top:22px;opacity:.8;font-size:18px}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:#fff}.dot.no{background:#fff5}
+.acc{margin-top:26px;border-top:1px solid #fff3;border-bottom:1px solid #fff3;padding:14px 0}.acc summary{cursor:pointer;font-size:24px}.acc p{opacity:.7;margin-top:10px}
+/* selección */
+aside{position:fixed;z-index:35;top:0;bottom:0;right:0;width:min(100%,400px);background:#0c0c0c;padding:calc(28px + env(safe-area-inset-top,0px)) 28px calc(28px + env(safe-area-inset-bottom,0px));translate:100% 0;visibility:hidden;transition:.6s cubic-bezier(.76,0,.18,1);overflow-y:auto}
+aside.open{translate:0;visibility:visible}aside .b.o{padding:8px 22px;font-size:16px}aside ul{margin:24px 0}
+aside li{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;border-bottom:1px solid #fff2;padding:14px 0;font-size:24px}
+aside li span{min-width:0;overflow-wrap:anywhere}aside li small{display:block;opacity:.6;font-size:17px}aside li .qty{margin:0;flex:none}
+#tot{margin:10px 0 18px;font-size:26px}#tot small{display:block;opacity:.6;font-size:16px}
+#shade{position:fixed;inset:0;z-index:34;background:#000a;display:none;cursor:pointer}aside.open+#shade{display:block}
+@media(max-width:800px){.pv{grid-template-columns:1fr}}
+@media(max-width:700px){
+nav{grid-template-columns:44px 1fr 44px}.brand{justify-self:center;font-size:24px}.brand img{height:34px}.nr{justify-self:end;margin-right:-8px}
+#burger{display:block;position:relative;z-index:22;width:44px;height:44px}
+#burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:transform .4s cubic-bezier(.7,0,.2,1),top .4s cubic-bezier(.7,0,.2,1)}
+#burger span:nth-child(1){top:17px}#burger span:nth-child(2){top:26px}
+#burger[aria-expanded=true] span:nth-child(1){top:22px;transform:rotate(45deg)}#burger[aria-expanded=true] span:nth-child(2){top:22px;transform:rotate(-45deg)}
+#navl{position:fixed;top:0;left:0;right:0;z-index:21;flex-direction:column;gap:0;padding:calc(84px + env(safe-area-inset-top,0px)) 6vw 24px;background:#000;border-bottom:1px solid #fff3;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .55s cubic-bezier(.76,0,.18,1),visibility .55s}
+#navl.open{clip-path:inset(0);visibility:visible}#navl a{font:400 clamp(38px,11vw,58px)/1.1 'Permanent Marker',cursive;letter-spacing:0;padding:12px 0;border-bottom:1px solid #fff2;opacity:1}#navl a:last-child{border-bottom:0}
+.hero{min-height:480px}.sc{bottom:18%}.ar{width:40px;height:40px}.ar.l{left:10px}.ar.r{right:10px}
+.blk{padding-top:9vh}.grid{grid-template-columns:1fr 1fr;gap:5vh 3vw}.stage{height:30svh}.card h3{font-size:26px}.card p{font-size:16px}.card .price{font-size:21px}
+.act .b,.act>button{padding:10px 18px;font-size:15px}.qty button{width:40px;height:40px}.cover{height:56svh;min-height:340px}
+.view{padding-inline:4vw}.fc{grid-template-columns:1fr;gap:5vh}aside{width:100%}}
+@media(min-width:701px){.hero{height:auto;min-height:0;aspect-ratio:16/9;max-height:100svh}.sl.on>img{animation-name:kbd}@keyframes kbd{from{scale:1.03}}}
+.doc{max-width:760px;margin:6vh auto 0;font:16px/1.7 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0}
+.doc h2{margin-bottom:6px}.doc h3{font:600 19px/1.3 system-ui,sans-serif;letter-spacing:0;margin:30px 0 8px;color:#fff}.doc p,.doc li{color:#ffffffc7;margin-bottom:10px}.doc ul{padding-left:22px}.doc .upd{opacity:.6;font-size:14px}.doc mark{background:var(--p);color:#fff;padding:0 4px;border-radius:3px}
+#aviso{position:fixed;z-index:60;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(94vw,720px);display:flex;align-items:center;gap:16px;background:#111114;border:1px solid #ffffff33;padding:14px 18px;font:15px/1.45 system-ui,sans-serif;letter-spacing:0;box-shadow:0 20px 60px #000c}
+#aviso[hidden]{display:none}#aviso a{color:var(--p);text-decoration:underline}#aviso .b{flex:none;padding:10px 22px;font-size:16px}
+@media(max-width:600px){#aviso{flex-direction:column;align-items:stretch}}
+@media(hover:none){.cover:hover img{scale:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;scroll-behavior:auto}}
+</style></head><body>
+<script>try{if(sessionStorage.getItem('zd-intro'))document.documentElement.classList.add('seen');sessionStorage.setItem('zd-intro','1')}catch(e){}</script>
+<div id="load" aria-hidden="true"><div><img class="bi" src="logo.webp" alt=""><i></i></div></div>
+<nav><button class="ib see" aria-label="Ver mi selección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="cartc" hidden>0</span></button>
+<a class="brand" href="#inicio"><img class="bi" src="logo.webp" alt=""><span>ZD Store</span></a>
+<div class="nr"><div id="navl"></div><button id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navl"><span></span><span></span></button></div></nav>
+<header class="hero" id="hero"></header>
+<section id="nuevos"></section><section id="rec"></section>
+<section class="blk" id="secs"><div class="bh"><h2 class="rv">Explora por sección</h2></div><main class="covers" id="cat"><p class="msg">Cargando catálogo…</p></main></section>
+<footer><div class="fi"><div class="cta"><h2>¿Cuál te llevas?</h2><p>Elige tus productos y envíanos la lista por WhatsApp.</p><button class="b see">Ver mi selección</button></div>
+<div class="fc"><div><img class="bi" src="logo.webp" alt="ZD Store"><p>Perfumería y moda masculina.</p></div><div><h4>Secciones</h4><div id="flinks"></div></div><div><h4>Contacto</h4><a id="fwa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><a href="#privacidad">Privacidad y cookies</a></div></div>
+<p class="copy">© <span id="yr"></span> ZD Store. Todos los derechos reservados.</p></div></footer>
+<div id="views"></div><section class="view" id="vprod" aria-label="Producto"></section><section class="view" id="vlegal" aria-label="Privacidad y cookies"></section>
+<div id="aviso" role="region" aria-label="Aviso de cookies" hidden><p>No usamos cookies de publicidad ni de seguimiento. Guardamos tu selección de productos en tu navegador para que no la pierdas. <a href="#privacidad">Más información</a></p><button class="b" id="aok">Entendido</button></div>
+<aside aria-label="Mi selección"><button id="x" class="b o">Cerrar</button><ul></ul><div id="tot"></div><a class="b wa" target="_blank" rel="noopener">Pedir por WhatsApp</a></aside><div id="shade"></div>
+<script src="config.js"></script>
+<script>
+// ---- CONFIGURACIÓN ----
+const { SUPABASE_URL, SUPABASE_ANON_KEY } = window.ZD_CONFIG || {};   // se rellenan en config.js
+// El WhatsApp y la moneda se cambian desde el admin (Ajustes). Estos valores solo se usan si falla la carga.
+const WHATSAPP_DEFECTO = '573112642004';
+const MONEDA_DEFECTO = 'COP';
+// ----------------------------------
+
+const LOCALES = { COP: 'es-CO', EUR: 'es-ES', USD: 'en-US', MXN: 'es-MX', ARS: 'es-AR', PEN: 'es-PE', CLP: 'es-CL' };
+const SEC_DEFECTO = [['hombre', 'Hombre'], ['mujer', 'Mujer'], ['unisex', 'Unisex']];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let CFG = { whatsapp: WHATSAPP_DEFECTO, moneda: MONEDA_DEFECTO }, P = {}, ALL = [], CATS = [], SECS = [], sel = new Map(), fromHome = false, under = null, pq = 1;
+const fmt = n => n == null ? 'Precio a consultar' : new Intl.NumberFormat(LOCALES[CFG.moneda] || 'es', { style: 'currency', currency: CFG.moneda, maximumFractionDigits: 0 }).format(n);
+const foto = p => p.imagen_path ? `${SUPABASE_URL}/storage/v1/object/public/productos/${encodeURI(p.imagen_path)}` : '';
+const secName = id => (CATS.find(c => c[0] === id) || [])[1] || '';
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 });
+const brandSrc = () => CFG.logo ? `${SUPABASE_URL}/storage/v1/object/public/productos/${encodeURI(CFG.logo)}` : 'logo.webp';
+function brand() {
+  $$('.bi').forEach(i => i.src = brandSrc());
+  if (CFG.favicon) $$('link[rel=icon],link[rel=apple-touch-icon]').forEach(k => { k.removeAttribute('type'); k.href = `${SUPABASE_URL}/storage/v1/object/public/productos/${encodeURI(CFG.favicon)}` });
+  try { localStorage.setItem('zd-brand', JSON.stringify({ l: CFG.logo, f: CFG.favicon })) } catch (e) {}
+}
+try { const b = JSON.parse(localStorage.getItem('zd-brand') || '{}'); CFG.logo = b.l; CFG.favicon = b.f; brand() } catch (e) {}
+const nb = $('#burger'), nl = $('#navl');
+function menu(o) { nl.classList.toggle('open', o); nb.setAttribute('aria-expanded', o); nb.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú') }
+nb.onclick = () => menu(!nl.classList.contains('open'));
+addEventListener('resize', () => innerWidth > 700 && menu(false));
+
+async function api(path) {
+  const h = { apikey: SUPABASE_ANON_KEY };
+  if (SUPABASE_ANON_KEY.startsWith('eyJ')) h.Authorization = 'Bearer ' + SUPABASE_ANON_KEY;
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: h });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function cargar() {
+  const [prods, cats, aj, banners] = await Promise.all([
+    api('productos?select=*&visible=eq.true&order=orden.asc,nombre.asc'),
+    api('categorias?select=*&visible=eq.true&order=orden.asc,nombre.asc').catch(() => null),
+    api('ajustes?select=*&id=eq.1').catch(() => []),
+    api('banners?select=*&visible=eq.true&order=orden.asc').catch(() => [])]);
+  if (aj[0]) CFG = { whatsapp: aj[0].whatsapp || '', moneda: aj[0].moneda || MONEDA_DEFECTO, logo: aj[0].logo_path || null, favicon: aj[0].favicon_path || null };
+  return { prods, banners, cats: cats ? cats.map(c => [c.slug, c.nombre]) : SEC_DEFECTO };
+}
+
+/* carrusel de portada */
+const CH = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+function carrusel(bs) {
+  const h = $('#hero');
+  if (!bs.length) { h.classList.add('fb'); h.innerHTML = `<img class="lg bi" src="${brandSrc()}" alt="ZD Store, perfumería y moda masculina">`; return }
+  h.innerHTML = bs.map((b, i) => `<div class="sl${i ? '' : ' on'}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${bs.length}"><img src="${esc(foto(b))}" alt="${esc(b.titulo || '')}"${i ? ' loading="lazy"' : ''}>
+    <div class="sc">${b.titulo ? `<h2>${esc(b.titulo)}</h2>` : ''}${b.subtitulo ? `<p>${esc(b.subtitulo)}</p>` : ''}${b.enlace && b.boton ? `<a class="b" href="${esc(b.enlace)}">${esc(b.boton)}</a>` : ''}</div></div>`).join('')
+    + (bs.length > 1 ? `<button class="ar l" aria-label="Anterior">${CH('M15 5l-7 7 7 7')}</button><button class="ar r" aria-label="Siguiente">${CH('M9 5l7 7-7 7')}</button><div class="dots">${bs.map((_, i) => `<button aria-label="Ir a la diapositiva ${i + 1}"></button>`).join('')}</div>` : '');
+  if (bs.length < 2) return;
+  const S = $$('.sl'), D = $$('.dots button'); let i = 0, t, pausa = false, x0 = null;
+  const go = n => { i = (n + S.length) % S.length; S.forEach((s, k) => s.classList.toggle('on', k === i)); D.forEach((d, k) => d.classList.toggle('on', k === i)) };
+  const arranca = () => { clearInterval(t); if (!calm) t = setInterval(() => { if (!pausa && !document.hidden) go(i + 1) }, 5500) };
+  D[0].classList.add('on'); arranca();
+  $('.ar.l').onclick = () => { go(i - 1); arranca() }; $('.ar.r').onclick = () => { go(i + 1); arranca() };
+  D.forEach((d, k) => d.onclick = () => { go(k); arranca() });
+  h.onmouseenter = () => pausa = true; h.onmouseleave = () => pausa = false; h.onfocusin = () => pausa = true; h.onfocusout = () => pausa = false;
+  h.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; pausa = true }, { passive: true });
+  h.addEventListener('touchend', e => { pausa = false; if (x0 != null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { go(i + (dx < 0 ? 1 : -1)); arranca() } } x0 = null }, { passive: true });
+}
+
+/* tarjetas, bloques y producto */
+const stepper = (id, q) => `<div class="qty"><button data-a="dec" data-id="${id}" aria-label="Quitar uno">−</button><b>${q}</b><button data-a="inc" data-id="${id}" aria-label="Añadir uno">+</button></div>`;
+const act = id => { const p = P[id]; if (p.agotado) return '<button class="b o" disabled>Agotado</button>'; const q = sel.get(id) || 0; return q ? stepper(id, q) : `<button class="b o" data-a="add" data-id="${id}">Añadir</button>` };
+const card = (p, rv = true) => `<article class="card${rv ? ' rv' : ''}"><a class="pl" href="#p-${p.id}"><div class="stage">${p.imagen_path ? `<img src="${esc(foto(p))}" alt="${esc(p.nombre)}" loading="lazy">` : '<div class="ph">ZD</div>'}</div><h3>${esc(p.nombre)}</h3></a>
+  ${p.marca ? `<p>${esc(p.marca)}</p>` : ''}<p class="price">${fmt(p.precio)}</p><div class="act" data-act="${p.id}"></div></article>`;
+const bloque = (t, ps) => ps.length ? `<div class="blk"><div class="bh"><h2 class="rv">${t}</h2></div><div class="grid">${ps.map(p => card(p)).join('')}</div></div>` : '';
+const buyHref = (p, q) => 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(`Hola ZD Store, quiero comprar:\n- ${q} x ${p.nombre}${p.precio != null ? ` (${fmt(p.precio)} c/u)\nTotal aproximado: ${fmt(p.precio * q)}` : ''}`);
+function verProducto(p) {
+  pq = 1; const rel = ALL.filter(x => x.categoria === p.categoria && x.id !== p.id).slice(0, 4);
+  $('#vprod').innerHTML = `<a class="b o back" href="#inicio">Volver</a>
+  <div class="pv"><div class="pi">${p.imagen_path ? `<img src="${esc(foto(p))}" alt="${esc(p.nombre)}">` : '<div class="ph">ZD</div>'}</div>
+  <div class="pd"><p class="br">${esc([p.marca, secName(p.categoria)].filter(Boolean).join(' · '))}</p><h1>${esc(p.nombre)}</h1><p class="pr">${fmt(p.precio)}</p>
+  ${p.descripcion ? `<p class="ds">${esc(p.descripcion)}</p>` : ''}
+  ${p.agotado ? '<p class="av"><i class="dot no"></i>Agotado por ahora. Escríbenos y te avisamos cuando llegue.</p>'
+  : `<p class="lb">Cantidad</p><div class="qty"><button data-pq="-1" aria-label="Quitar uno">−</button><b id="pqn">1</b><button data-pq="1" aria-label="Añadir uno">+</button></div>
+  <div class="btns"><button class="b o" id="padd">Agregar al carrito</button><a class="b" id="pbuy" target="_blank" rel="noopener" href="${buyHref(p, 1)}">Comprar ahora</a></div>
+  <p class="av"><i class="dot"></i>Disponible. Pide por WhatsApp y te confirmamos los detalles.</p>`}
+  <details class="acc"><summary>Cómo pedir</summary><p>1. Agrega tus productos al carrito.<br>2. Envíanos tu lista por WhatsApp.<br>3. Te confirmamos los detalles del pedido.</p></details></div></div>
+  ${rel.length ? `<h2 class="rh">También te puede gustar</h2><div class="grid">${rel.map(x => card(x, false)).join('')}</div>` : ''}`;
+  up();
+}
+
+function legal() {
+  $('#vlegal').innerHTML = `<a class="b o back" href="#inicio">Volver</a><article class="doc"><h2>Privacidad y cookies</h2>
+  <h3>Qué datos usa ZD Store</h3><p>ZD Store no te pide datos personales para ver el catálogo y no tienes que crear una cuenta. Si haces un pedido por WhatsApp, recibimos los datos que tú nos escribes, por ejemplo tu nombre, tu teléfono, la dirección de entrega y el detalle del pedido.</p>
+  <h3>Para qué los usamos</h3><p>Solo para atender tu pedido: confirmar disponibilidad, coordinar el pago y el envío, y ayudarte después de la compra. ZD Store no vende tus datos ni los usa para enviarte publicidad.</p>
+  <h3>Cookies y almacenamiento</h3><ul><li>ZD Store no usa cookies de publicidad, de seguimiento ni de analítica.</li><li>Guarda en tu navegador, sin enviarlo a ningún servidor, tu selección de productos y tu respuesta a este aviso.</li><li>Las tipografías se cargan desde Google, que puede recibir tu dirección IP al abrir la página.</li></ul><p>Puedes borrar estos datos cuando quieras desde los ajustes de tu navegador.</p>
+  <h3>Servicios que usa la tienda</h3><p>WhatsApp para los pedidos, Supabase para guardar el catálogo, Vercel para alojar la página y Google Fonts para las tipografías.</p>
+  <h3>Tus derechos</h3><p>Según la Ley 1581 de 2012, puedes conocer, actualizar y rectificar tus datos, y pedir que se eliminen o revocar tu autorización. Escríbenos por WhatsApp y atenderemos tu solicitud.</p></article>`;
+}
+function pintar({ prods, cats, banners }) {
+  brand(); legal(); ALL = prods; CATS = cats; P = Object.fromEntries(prods.map(p => [p.id, p]));
+  const secs = cats.map(([id, n]) => [id, n, prods.filter(p => p.categoria === id)]).filter(s => s[2].length); SECS = secs.map(s => s[0]);
+  carrusel(banners); $('#yr').textContent = new Date().getFullYear(); $('#fwa').href = 'https://wa.me/' + CFG.whatsapp;
+  if (!secs.length) { $('#cat').innerHTML = '<p class="msg">Pronto tendremos productos disponibles.</p>'; nb.style.display = 'none'; return }
+  try { const g = JSON.parse(localStorage.getItem('zd-sel3') || '{}'); for (const i in g) if (P[i] && !P[i].agotado && g[i] > 0) sel.set(i, Math.min(20, g[i])) } catch (e) {}
+  const nuevos = [...prods].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 4);
+  $('#nuevos').innerHTML = bloque('Lo más nuevo', nuevos); $('#rec').innerHTML = bloque('Lo más recomendado', prods.filter(p => p.destacado).slice(0, 8));
+  $('#navl').innerHTML = secs.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join(''); $('#flinks').innerHTML = secs.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('');
+  $('#cat').innerHTML = secs.map(([id, n, ps]) => { const f = ps.find(p => p.imagen_path);
+    return `<a class="cover rv" href="#${id}">${f ? `<img src="${esc(foto(f))}" alt="" loading="lazy">` : ''}<span><b>${esc(n)}</b>${ps.length} ${ps.length === 1 ? 'producto' : 'productos'}</span></a>` }).join('');
+  $('#views').innerHTML = secs.map(([id, n, ps]) => `<section class="view" id="v-${id}" data-sec="${id}" aria-label="${esc(n)}"><a class="b o back" href="#inicio">Volver</a><h2 class="rv">${esc(n)}</h2><div class="grid">${ps.map(p => card(p)).join('')}</div></section>`).join('');
+  up(); $$('main .rv,#nuevos .rv,#rec .rv,#secs .rv').forEach(e => io.observe(e)); route();
+}
+
+/* selección */
+function up() {
+  try { localStorage.setItem('zd-sel3', JSON.stringify(Object.fromEntries(sel))) } catch (e) {}
+  const items = [...sel].map(([i, q]) => [P[i], q]), units = items.reduce((a, [, q]) => a + q, 0);
+  $('#cartc').textContent = units; $('#cartc').hidden = !units;
+  $('aside ul').innerHTML = items.map(([p, q]) => `<li><span>${esc(p.nombre)}<small>${fmt(p.precio)}</small></span>${stepper(p.id, q)}</li>`).join('') || '<li>Todavía no has añadido ningún producto.</li>';
+  const priced = items.filter(([p]) => p.precio != null), total = priced.reduce((a, [p, q]) => a + p.precio * q, 0);
+  $('#tot').innerHTML = priced.length ? `Total: ${fmt(total)}${priced.length < items.length ? '<small>No incluye los productos con precio a consultar</small>' : ''}` : '';
+  const lines = items.map(([p, q]) => `- ${q} x ${p.nombre}${p.precio != null ? ` (${fmt(p.precio)} c/u)` : ''}`);
+  $('.wa').href = `https://wa.me/${CFG.whatsapp}?text=` + encodeURIComponent('Hola ZD Store, me interesa:\n' + lines.join('\n') + (priced.length ? `\nTotal aproximado: ${fmt(total)}` : ''));
+  $('.wa').style.display = items.length ? '' : 'none';
+  $$('.act').forEach(a => a.innerHTML = act(a.dataset.act));
+}
+
+/* rutas */
+const back = () => fromHome ? history.back() : location.replace('#inicio');
+function setView(v, on) {
+  if (v.classList.contains('open') === on) return; v.classList.toggle('open', on); v.scrollTop = 0;
+  v.querySelectorAll('.rv').forEach((e, i) => { e.classList.remove('in'); e.style.transitionDelay = on ? Math.min(i, 4) * .12 + 's' : '0s'; on ? io.observe(e) : io.unobserve(e) });
+}
+function route() {
+  const h = location.hash.slice(1); $('aside').classList.remove('open'); menu(false);
+  const pid = h.startsWith('p-') && P[h.slice(2)] ? h.slice(2) : null, sec = !pid && SECS.includes(h) ? h : null;
+  if (sec) under = sec; else if (!pid) under = null;
+  $$('.view[data-sec]').forEach(v => setView(v, v.dataset.sec === (sec || under)));
+  const pv = $('#vprod');
+  if (pid) { if (pv.dataset.id !== pid) { verProducto(P[pid]); pv.dataset.id = pid; pv.scrollTop = 0 } pv.classList.add('open') } else { pv.classList.remove('open'); pv.dataset.id = '' }
+  const lg = h === 'privacidad'; setView($('#vlegal'), lg);
+  if (!pid && !sec && !lg) fromHome = false; document.body.style.overflow = pid || sec || lg ? 'hidden' : '';
+}
+document.addEventListener('click', e => {
+  const t = e.target, b = t.closest('[data-a]'), q = t.closest('[data-pq]'), a = t.closest('a[href^="#"]');
+  if (!t.closest('#navl,#burger')) menu(false);
+  if (b) { const id = b.dataset.id, c = sel.get(id) || 0, k = b.dataset.a, n = k === 'add' ? 1 : k === 'inc' ? c + 1 : c - 1; n <= 0 ? sel.delete(id) : sel.set(id, Math.min(20, n)); up() }
+  if (q) { const p = P[$('#vprod').dataset.id]; pq = Math.min(20, Math.max(1, pq + +q.dataset.pq)); $('#pqn').textContent = pq; $('#pbuy').href = buyHref(p, pq) }
+  if (t.id === 'padd') { const id = $('#vprod').dataset.id; sel.set(id, Math.min(20, (sel.get(id) || 0) + pq)); up(); t.textContent = 'Añadido'; setTimeout(() => t.textContent = 'Agregar al carrito', 1500) }
+  if (a && !a.classList.contains('back')) fromHome = true;
+  if (t.closest('.brand')) scrollTo({ top: 0, behavior: 'smooth' });
+  if (t.closest('.back')) { e.preventDefault(); back() }
+  if (t.closest('.see')) $('aside').classList.add('open'); else if (t.id === 'x' || t.id === 'shade') $('aside').classList.remove('open');
+});
+addEventListener('hashchange', route);
+addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#navl.open')) menu(false); else if ($('aside.open')) $('aside').classList.remove('open'); else if ($('.view.open')) back() } });
+document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || calm) return; const s = e.target.closest('.stage'); $$('.stage img').forEach(i => { if (i.parentNode !== s) i.style.transform = '' });
+  if (!s || s.firstElementChild.tagName !== 'IMG') return; const r = s.getBoundingClientRect();
+  s.firstElementChild.style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 24}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 16}deg) scale(1.05)` });
+try { if (!localStorage.getItem('zd-aviso')) setTimeout(() => $('#aviso').hidden = false, document.documentElement.classList.contains('seen') ? 600 : 3400) } catch (e) {}
+$('#aok').onclick = () => { $('#aviso').hidden = true; try { localStorage.setItem('zd-aviso', '1') } catch (e) {} };
+addEventListener('scroll', () => $('nav').classList.toggle('s', scrollY > 30), { passive: true });
+cargar().then(pintar).catch(() => { $('#hero').classList.add('fb'); $('#hero').innerHTML = `<img class="lg bi" src="${brandSrc()}" alt="ZD Store">`; $('#cat').innerHTML = '<p class="msg">No pudimos cargar el catálogo. Recarga la página en un momento.</p>' });
+</script></body></html>
